@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Purva Doshi | Resume</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+    :root {
+        --bg-color: #111827;
+        --text-color: #fff;
+        --card-bg: rgba(255,255,255,0.1);
+        --accent-color: #60a5fa;
+    }
+    [data-theme="light"] {
+        --bg-color: #f4f4f4;
+        --text-color: #333;
+        --card-bg: #fff;
+        --accent-color: #2563eb;
+    }
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+    body {
+        background: var(--bg-color);
+        color: var(--text-color);
+        line-height: 1.6;
+        padding-bottom: 80px;
+        transition: background 0.3s, color 0.3s;
+    }
+    header {
+        text-align: center;
+        padding: 30px 20px;
+        position: relative;
+    }
+    header h1 {
+        font-size: 2.2rem;
+    }
+    header p {
+        font-size: 1.1rem;
+        opacity: 0.9;
+        margin: 10px 0;
+    }
+    .download-btn {
+        display: inline-block;
+        margin-top: 10px;
+        background: var(--accent-color);
+        color: #fff;
+        padding: 8px 16px;
+        border-radius: 25px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.3s;
+        font-size: 14px;
+    }
+    .download-btn:hover {
+        opacity: 0.85;
+    }
+    nav {
+        display: flex;
+        justify-content: center;
+        background: var(--card-bg);
+        border-radius: 50px;
+        padding: 10px 20px;
+        margin: 20px auto;
+        width: fit-content;
+        position: sticky;
+        top: 10px;
+        z-index: 10;
+    }
+    nav a {
+        color: var(--text-color);
+        margin: 0 15px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+    nav a:hover {
+        color: var(--accent-color);
+    }
+    .theme-toggle {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: var(--card-bg);
+        border: none;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        color: var(--text-color);
+        font-size: 18px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .container {
+        max-width: 1000px;
+        margin: auto;
+        padding: 0 20px;
+    }
+    section {
+        background: var(--card-bg);
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 12px;
+        transition: background 0.3s;
+    }
+    section h2 {
+        color: var(--accent-color);
+        margin-bottom: 15px;
+        border-bottom: 2px solid var(--accent-color);
+        display: inline-block;
+        padding-bottom: 5px;
+    }
+    /* Skills */
+    .skills-bar {
+        margin-bottom: 15px;
+    }
+    .skills-bar p {
+        margin: 0;
+        font-weight: 600;
+    }
+    .progress {
+        background: rgba(255,255,255,0.2);
+        height: 10px;
+        border-radius: 20px;
+        overflow: hidden;
+        margin-top: 5px;
+    }
+    .progress span {
+        display: block;
+        height: 100%;
+        background: var(--accent-color);
+        width: 0;
+        transition: width 1.5s ease;
+    }
+    .project-card {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 8px;
+        padding: 15px;
+        margin-bottom: 15px;
+    }
+    .project-card h3 {
+        margin-bottom: 8px;
+    }
+    .project-card p {
+        font-size: 14px;
+        margin-bottom: 8px;
+    }
+    .contact-info {
+        text-align: center;
+        font-size: 1.1rem;
+    }
+    .contact-info a {
+        color: var(--accent-color);
+        text-decoration: none;
+    }
+    .social-icons {
+        position: fixed;
+        top: 50%;
+        right: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        transform: translateY(-50%);
+    }
+    .social-icons a {
+        color: #fff;
+        background: var(--accent-color);
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        transition: 0.3s;
+    }
+    .social-icons a:hover {
+        transform: scale(1.1);
+    }
+    footer {
+        text-align: center;
+        padding: 15px;
+        background: rgba(255,255,255,0.05);
+        position: fixed;
+        width: 100%;
+        bottom: 0;
+        color: #ccc;
+    }
+</style>
+</head>
+<body>
+
+<!-- Dark/Light Toggle -->
+<button class="theme-toggle" id="themeToggle"><i class="fa fa-moon"></i></button>
+
+<header>
+    <h1>Purva Doshi</h1>
+    <p>Bhayander West, Mumbai</p>
+    <p><a href="https://mail.google.com/mail/?view=cm&fs=1&to=doshipurva4@gmail.com" target="_blank" style="color:var(--accent-color);">Email Me</a></p>
+    <a href="resume.pdf" download class="download-btn"><i class="fa fa-download"></i> Download Resume</a>
+</header>
+
+<nav>
+    <a href="#summary">Summary</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#projects">Projects</a>
+    <a href="#certificates">Certificates</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<div class="container">
+    <section id="summary">
+        <h2>Summary</h2>
+        <p>Motivated IT engineering student with a diploma background. Passionate about building real-world applications and continuously learning. Looking for opportunities that provide both technical growth and a chance to contribute meaningfully to impactful projects.</p>
+    </section>
+
+    <section id="skills">
+        <h2>Skills</h2>
+        <div class="skills-bar"><p>HTML & CSS</p><div class="progress"><span data-width="95%"></span></div></div>
+        <div class="skills-bar"><p>JavaScript</p><div class="progress"><span data-width="85%"></span></div></div>
+        <div class="skills-bar"><p>Python</p><div class="progress"><span data-width="80%"></span></div></div>
+        <div class="skills-bar"><p>Java</p><div class="progress"><span data-width="75%"></span></div></div>
+        <div class="skills-bar"><p>MongoDB</p><div class="progress"><span data-width="70%"></span></div></div>
+    </section>
+
+    <section id="experience">
+        <h2>Experience</h2>
+        <div class="project-card">
+            <h3>IT Project Management Intern - Tellis Technologies Pvt. Ltd.</h3>
+            <p>Jul 2025 – Present (WFH)</p>
+            <p>Assisting in SaaS project coordination, timelines, and team communication.</p>
+    <a href="PM.pdf" target="_blank" class="download-btn"><i class="fa fa-file-pdf"></i> View Certificate</a>
+        </div>
+
+        <div class="project-card">
+            <h3>Web Development Intern - Nibodh Educare Pvt. Ltd.</h3>
+            <p>Jul – Aug 2022</p>
+            <p>Built real-time web projects using front-end & back-end technologies; enhanced coding and problem-solving skills.</p>
+             <a href="web intern.pdf" target="_blank" class="download-btn"><i class="fa fa-file-pdf"></i> View Certificate</a>
+        </div>
+    </section>
+
+    <section id="education">
+        <h2>Education</h2>
+        <p><strong>B.Tech – Information Technology</strong>, Shah & Anchor Kutchhi Engineering College, Mumbai | Expected 2026</p>
+        <p><strong>Diploma – Computer Engineering</strong>, Thakur Polytechnic, Mumbai | 2023</p>
+        <p><strong>SSC</strong>, Our Lady of Nazareth High School | 2020</p>
+    </section>
+
+    <section id="projects">
+        <h2>Projects</h2>
+        <div class="project-card">
+            <h3>Heart Disease Prediction System</h3>
+            <p>Tech Stack: Flask, Python (ML), MongoDB, HTML/CSS</p>
+            <a href="https://github.com/doshipurva4-pixel/projects-" target="_blank" class="download-btn"><i class="fa fa-link"></i> View Project</a>
+        </div>
+        <div class="project-card">
+            <h3>Real Estate Listing Web App</h3>
+            <p>Tech Stack: Flask, MongoDB, HTML/CSS</p>
+            <a href="https://github.com/doshipurva4-pixel/Real-Estate-Listing-Web-App.git" target="_blank" class="download-btn"><i class="fa fa-link"></i> View Project</a>
+        </div>
+    </section>
+
+    <section id="certificates">
+        <h2>Certificates</h2>
+        <div class="project-card">
+            <h3>PUBLICATIONS: </h3><br>
+            <h4>Purva Doshi, "Power Generation Using Piezoelectricity",
+International Journal of Innovative Research in Computer and Communication Engineering	(IJIRCCE),
+Volume  11,  Issue  5,  May  2023
+ISSN: 2320-9801 | Impact Factor: 8.379
+</h4>
+             <a href="ni.jpeg" target="_blank" class="download-btn"><i class="fa fa-file-pdf"></i> View Certificate</a>
+        </div>
+    </section>
+
+
+
+
+
+    <section id="contact">
+        <h2>Contact</h2>
+        <div class="contact-info">
+            <p>Email: <a href="https://mail.google.com/mail/?view=cm&fs=1&to=doshipurva4@gmail.com" target="_blank">doshipurva4@gmail.com</a></p>
+            <p>Phone: <a href="tel:+919321270923">+91 9321270923</a></p>
+            <p>LinkedIn: <a href="https://www.linkedin.com/in/purva-doshi-5b0321245" target="_blank">Click Here</a></p>
+        </div>
+    </section>
+</div>
+
+<!-- Floating Social Icons -->
+<div class="social-icons">
+    <a href="https://www.linkedin.com/in/purva-doshi-5b0321245" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=doshipurva4@gmail.com" target="_blank"><i class="fa fa-envelope"></i></a>
+    <a href="https://github.com/" target="_blank"><i class="fab fa-github"></i></a>
+</div>
+
+<footer>
+    <p>&copy; 2025 Purva Doshi </p>
+</footer>
+
+<script>
+    // Smooth scroll
+    document.querySelectorAll('nav a').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            document.querySelector(this.getAttribute('href')).scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+    });
+
+    // Animated Skills
+    const skillBars = document.querySelectorAll('.progress span');
+    window.addEventListener('scroll', () => {
+        skillBars.forEach(bar => {
+            const position = bar.getBoundingClientRect().top;
+            if (position < window.innerHeight - 100) {
+                bar.style.width = bar.getAttribute('data-width');
+            }
+        });
+    });
+
+    // Dark/Light Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+    themeToggle.addEventListener('click', () => {
+        if (body.getAttribute('data-theme') === 'light') {
+            body.removeAttribute('data-theme');
+            themeToggle.innerHTML = '<i class="fa fa-moon"></i>';
+        } else {
+            body.setAttribute('data-theme', 'light');
+            themeToggle.innerHTML = '<i class="fa fa-sun"></i>';
+        }
+    });
+</script>
+
+</body>
+</html>
